@@ -5,7 +5,8 @@ company's MCA filings into a story a business owner can read in a minute: what h
 year, how revenue and profit moved, and every place the raw data would mislead you if you read it
 straight.
 
-**Live page:** add the URL here after deploying (see *Deploy* below).
+**Live page:** https://snehauppula.github.io/filesure-company-story/
+**Code:** https://github.com/snehauppula/filesure-company-story
 **Data:** `data/filings.json`, exactly as supplied by FileSure
 (https://careers.filesure.in/public/data/filings.json). The file itself says the company and every
 figure are made up.
@@ -94,7 +95,11 @@ python3 -m http.server 8000     # then open http://localhost:8000
 ```
 Or just open `index.html`. Nothing to install.
 
-## Deploy (2 minutes, free, public, no sign-in for viewers)
+## Deploy
+
+Already deployed: GitHub Pages serves this repo from `main` / root at
+https://snehauppula.github.io/filesure-company-story/. The steps below are how it was set up, and how
+to do it again from a fork.
 
 **GitHub Pages** — one repo gives you both the live link and the public code the brief asks for:
 
