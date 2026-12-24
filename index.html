@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarangini Packaging — a company's story | FileSure project</title>
+<meta name="description" content="Nine years of MCA filings for one made-up company, read year by year: revenue, profit, and the six problems hidden in the data.">
+<style>
+/* Tokens follow FileSure's own design system (careers.filesure.in/public/ds/tokens.css). */
+:root{
+  --lavender-200:#f6eff8; --lavender-300:#f2e7f5; --lavender-400:#e4cee9;
+  --lavender-500:#a860b9; --lavender-600:#864d94; --lavender-tint:#fbebff; --lavender-hover-bg:#fcefff;
+  --brand:#a860b9; --brand-hover:#864d94;
+  --rust-200:#f6eee6; --rust-300:#f2e6da; --rust-500:#a75707; --rust-600:#864606; --rust-tint:#fff6ed;
+  --text-primary:#192839; --text-secondary:#545454; --text-muted:#6b6e78; --text-faint:#777;
+  --text-note:#8a8d96; --text-body:#323232;
+  --bg:#fff; --surface-1:#fafafa; --surface-2:#f9fafb; --surface-3:#f2f2f2;
+  --border:#e5e7eb; --border-input:#d1d5db;
+  --success-500:#16a34a; --success-tint:#ecfdf3; --success-ink:#15803d; --success-badge:#23794b;
+  --error-500:#de1818; --error-tint:#fef2f2; --error-border:#fecaca;
+  --warning-500:#e07000; --warning-tint:#fff6ed;
+  --chart-green:#1f8a5b; --chart-green-tint:rgba(31,138,91,.11);
+  --chart-blue:#3563c9; --chart-blue-tint:rgba(53,99,201,.1);
+  --chart-amber:#b26b00; --chart-amber-tint:rgba(178,107,0,.1);
+  --chart-red:#b42318;
+  --ink-bg:#0a0d12; --ink-text:#e2e8f0; --ink-text-dim:#b9c4cf; --ink-text-faint:#8fa0b3;
+  --ink-accent:#c79bd4; --ink-line:rgba(255,255,255,.16); --ink-rule:rgba(168,96,185,.7);
+  --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+  --space-8:32px; --space-10:40px; --space-12:48px;
+  --radius-control:6px; --radius-field:10px; --radius-card:14px; --radius-pill:9999px;
+  --shadow-card:0 2px 20px 0 rgba(0,0,0,.04);
+  --shadow-lift:0 8px 24px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.06);
+  --shadow-ring:0 0 0 3px var(--lavender-300);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text-primary);
+  font:400 14px/20px var(--font-sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--lavender-600);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:99;border-radius:0 0 var(--radius-control) 0}
+.skip:focus{left:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.wordmark{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.2px;color:var(--text-primary)}
+.wordmark .dot{width:18px;height:18px;border-radius:5px;background:var(--brand);display:inline-block;position:relative}
+.wordmark .dot::after{content:"";position:absolute;inset:5px 5px auto 5px;height:2px;background:#fff;border-radius:1px;box-shadow:0 4px 0 #fff}
+.topbar .sep{color:var(--border-input)}
+.topbar .where{color:var(--text-muted);font-size:13px}
+.topbar .sample{margin-left:auto;display:none}
+@media(min-width:600px){.topbar .sample{display:inline-flex}}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--lavender-200);color:var(--lavender-600);font-size:12px;font-weight:500;white-space:nowrap}
+.pill--warn{background:var(--warning-tint);color:var(--rust-500)}
+.pill--ok{background:var(--success-tint);color:var(--success-ink)}
+.pill--quiet{background:var(--surface-3);color:var(--text-secondary)}
+
+/* hero */
+.hero{padding:28px 0 8px;border-bottom:1px solid var(--border)}
+@media(min-width:768px){.hero{padding:44px 0 12px}}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
+h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.7px;margin-top:10px}
+@media(min-width:768px){h1{font-size:40px;line-height:46px;letter-spacing:-1.2px}}
+.dek{margin-top:12px;font-size:16px;line-height:25px;color:var(--text-body);max-width:64ch}
+.dek strong{font-weight:600;color:var(--text-primary)}
+.meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.stats{margin:24px 0 28px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;padding:16px 16px 18px}
+.stat .k{font-size:12px;font-weight:500;color:var(--text-muted);letter-spacing:.01em}
+.stat .v{font-size:23px;line-height:29px;font-weight:600;letter-spacing:-.4px;margin-top:6px}
+.stat .s{font-size:12px;color:var(--text-note);margin-top:4px}
+.stat .v.up{color:var(--success-ink)}
+.stat .v.down{color:var(--chart-red)}
+
+/* jump nav */
+.jump{position:sticky;top:56px;z-index:15;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+.jump ul{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.jump ul::-webkit-scrollbar{display:none}
+.jump a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--radius-pill);font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.jump a:hover{background:var(--surface-3);text-decoration:none;color:var(--text-primary)}
+
+section{padding:36px 0;border-bottom:1px solid var(--border)}
+@media(min-width:768px){section{padding:52px 0}}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.3px}
+@media(min-width:768px){h2{font-size:24px;line-height:32px;letter-spacing:-.5px}}
+.sub{margin-top:8px;color:var(--text-muted);font-size:14px;line-height:21px;max-width:68ch}
+.lede{margin-top:18px;font-size:16px;line-height:27px;color:var(--text-body);max-width:66ch}
+.lede+.lede{margin-top:14px}
+.lede b{font-weight:600;color:var(--text-primary)}
+
+/* story */
+.story-grid{margin-top:24px;display:grid;gap:14px}
+@media(min-width:860px){.story-grid{grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}}
+.facts{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-card);padding:18px}
+.facts h3{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.facts dl{margin:12px 0 0;display:grid;gap:10px}
+.facts div{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.facts dt{color:var(--text-secondary)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+
+/* chart */
+.chart-card{margin-top:22px;border:1px solid var(--border);border-radius:var(--radius-card);background:#fff;box-shadow:var(--shadow-card);padding:18px 14px 10px}
+@media(min-width:768px){.chart-card{padding:24px 24px 14px}}
+.chart-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-secondary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.bar{background:var(--lavender-400);border:1px solid #d7b9e0}
+.sw.line{background:var(--chart-green);height:3px;width:16px;border-radius:2px}
+.chart{position:relative;margin-top:14px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lift);padding:10px 12px;font-size:12px;line-height:17px;min-width:150px;opacity:0;transform:translate(-50%,-100%);transition:opacity .12s var(--ease-out);z-index:5}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:12px;color:var(--text-muted);font-weight:500;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r i{font-style:normal;color:var(--text-secondary)}
+.chart-note{margin-top:10px;font-size:12px;line-height:18px;color:var(--text-note)}
+details.data{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.data summary{cursor:pointer;font-size:13px;color:var(--text-secondary);font-weight:500;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:13px}
+caption{text-align:left;font-size:12px;color:var(--text-note);padding:6px 0 10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* years */
+.years{margin-top:20px;border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden}
+.yrow{display:grid;grid-template-columns:88px 1fr;gap:4px 14px;padding:14px 16px;border-bottom:1px solid var(--border);background:#fff}
+.yrow:last-child{border-bottom:0}
+.yrow:nth-child(even){background:var(--surface-2)}
+@media(min-width:860px){.yrow{grid-template-columns:104px 120px 120px 96px 1fr;align-items:baseline}}
+.yhead{display:none}
+@media(min-width:860px){
+  .yhead{display:grid;grid-template-columns:104px 120px 120px 96px 1fr;gap:14px;padding:10px 16px;background:var(--surface-1);border-bottom:1px solid var(--border);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+}
+.yr{font-weight:600;font-size:14px;letter-spacing:-.1px}
+.yr small{display:block;font-weight:400;font-size:11px;color:var(--text-note);letter-spacing:0}
+.ycell{font-size:13px;color:var(--text-secondary)}
+.ycell b{font-weight:600;color:var(--text-primary)}
+@media(max-width:859px){
+  .yrow{grid-template-columns:1fr}
+  .ycell{display:flex;align-items:baseline;gap:10px}
+  .ycell::before{content:attr(data-k);flex:0 0 62px;color:var(--text-note);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+}
+.what{font-size:13px;line-height:19px;color:var(--text-body)}
+.what ul{margin:0;display:grid;gap:3px}
+.what li{display:flex;gap:8px}
+.what li::before{content:"";flex:0 0 4px;height:4px;border-radius:50%;background:var(--lavender-500);margin-top:7px}
+.flag{display:inline-block;font-size:11px;font-weight:600;color:var(--rust-500);background:var(--warning-tint);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.more{display:flex;justify-content:center;padding:14px;background:#fff;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--radius-control);border:1px solid var(--border-input);background:#fff;color:var(--text-primary);font:500 14px/20px var(--font-sans);cursor:pointer;transition:background .12s var(--ease-out),border-color .12s var(--ease-out)}
+.btn:hover{background:var(--surface-1)}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn--primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+
+/* problems */
+.probs{margin-top:22px;display:grid;gap:14px}
+@media(min-width:900px){.probs{grid-template-columns:1fr 1fr}}
+.prob{border:1px solid var(--border);border-radius:var(--radius-card);padding:18px;background:#fff;box-shadow:var(--shadow-card);display:grid;gap:10px;align-content:start}
+.prob h3{font-size:15px;line-height:22px;font-weight:600;letter-spacing:-.1px;display:flex;gap:10px;align-items:baseline}
+.prob h3 .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--lavender-200);color:var(--lavender-600);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.prob p{font-size:13.5px;line-height:21px;color:var(--text-body)}
+.prob .kv{display:grid;gap:8px;font-size:13px;line-height:20px}
+.prob .kv b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-note);font-weight:600;margin-bottom:2px}
+code{font-family:var(--font-mono);font-size:12px;background:var(--surface-3);padding:1px 5px;border-radius:4px;color:var(--text-primary)}
+.srcline{font-size:12px;color:var(--text-note)}
+
+/* rules + states */
+.rules{margin-top:20px;display:grid;gap:12px}
+@media(min-width:800px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rule{border-left:3px solid var(--lavender-400);padding:2px 0 2px 14px}
+.rule h3{font-size:14px;font-weight:600}
+.rule p{font-size:13px;line-height:20px;color:var(--text-secondary);margin-top:4px}
+.states{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.statebox{margin-top:16px;border:1px dashed var(--border-input);border-radius:var(--radius-card);padding:18px;background:var(--surface-2);font-size:13px;line-height:20px;color:var(--text-secondary)}
+
+/* footer */
+footer{background:var(--ink-bg);color:var(--ink-text);padding:36px 0 44px;margin-top:0}
+footer .wrap{display:grid;gap:18px}
+footer .brandline{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff;font-size:15px}
+footer .brandline .dot{width:18px;height:18px;border-radius:5px;background:var(--ink-accent)}
+footer p{font-size:13px;line-height:20px;color:var(--ink-text-dim);max-width:70ch}
+footer a{color:var(--ink-accent)}
+footer .fine{color:var(--ink-text-faint);font-size:12px;line-height:18px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="wordmark"><span class="dot" aria-hidden="true"></span>FileSure</span>
+    <span class="sep" aria-hidden="true">/</span>
+    <span class="where">A company's story</span>
+    <span class="pill sample" id="samplePill">Made-up company &middot; sample filings</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow">MCA filings, read year by year</p>
+      <h1 id="companyName">&nbsp;</h1>
+      <p class="dek" id="heroDek">&nbsp;</p>
+      <div class="meta" id="heroMeta"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <nav class="jump" aria-label="On this page">
+    <div class="wrap">
+      <ul>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#chart">Revenue and profit</a></li>
+        <li><a href="#years">Year by year</a></li>
+        <li><a href="#problems">What the data gets wrong</a></li>
+        <li><a href="#rules">How I read it</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="story" aria-labelledby="storyH">
+    <div class="wrap">
+      <div class="shead"><h2 id="storyH">The story in a minute</h2><span class="pill pill--quiet" id="storyPill"></span></div>
+      <div class="story-grid">
+        <div id="storyProse"></div>
+        <aside class="facts" id="factsAside" aria-label="Key facts">
+          <h3>At a glance</h3>
+          <dl id="factsList"></dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="chart" aria-labelledby="chartH">
+    <div class="wrap">
+      <div class="shead"><h2 id="chartH">Revenue and profit, year by year</h2></div>
+      <p class="sub" data-static>Every figure is converted to the same unit, &#8377; crore, before it is drawn. The year marked in amber is the one whose unit in the filing does not add up; the note under the chart says what I did with it.</p>
+      <figure class="chart-card">
+        <div class="chart-top">
+          <div class="legend"><span><i class="sw bar"></i>Revenue</span><span><i class="sw line"></i>Profit</span><span><i class="sw" style="background:var(--chart-amber)"></i>Flagged year</span></div>
+          <span class="pill pill--quiet" id="chartPill"></span>
+        </div>
+        <div class="chart" id="chartWrap">
+          <div class="tip" id="tip" role="status" aria-live="polite"></div>
+        </div>
+        <figcaption class="chart-note" id="chartNote"></figcaption>
+        <details class="data">
+          <summary>The numbers behind the chart, as filed</summary>
+          <div id="chartTable"></div>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <section id="years" aria-labelledby="yearsH">
+    <div class="wrap">
+      <div class="shead"><h2 id="yearsH">Year by year</h2><span class="pill pill--quiet" id="yearsPill"></span></div>
+      <p class="sub" data-static>Each row is one financial year, built from the accounts filing for that year and everything else filed in it: directors, share allotments, charges.</p>
+      <div class="years" id="yearsList"></div>
+    </div>
+  </section>
+
+  <section id="problems" aria-labelledby="probH">
+    <div class="wrap">
+      <div class="shead"><h2 id="probH">What the data gets wrong</h2><span class="pill pill--warn" id="probPill"></span></div>
+      <p class="sub" data-static>A raw filing list is not a story. These are the places where reading it straight would tell you something untrue, and what this page does instead.</p>
+      <div class="probs" id="probs"></div>
+    </div>
+  </section>
+
+  <section id="rules" aria-labelledby="rulesH">
+    <div class="wrap">
+      <div class="shead"><h2 id="rulesH">How I read the data</h2></div>
+      <p class="sub">Four rules, applied the same way to every filing, so the page cannot quietly change its mind between sections.</p>
+      <div class="rules" id="rulesList"></div>
+    </div>
+  </section>
+
+  <section id="states" aria-labelledby="statesH">
+    <div class="wrap">
+      <div class="shead"><h2 id="statesH">When the data is missing, broken or enormous</h2></div>
+      <p class="sub">The same page, given something other than the filings it expects. Try it: the page reads a JSON file of the same shape as FileSure's.</p>
+      <div class="states">
+        <button class="btn" type="button" data-demo="empty">No filings at all</button>
+        <button class="btn" type="button" data-demo="wrong">Wrong file</button>
+        <button class="btn" type="button" data-demo="long">Very long file</button>
+        <button class="btn btn--primary" type="button" data-demo="reset">Back to Tarangini</button>
+      </div>
+      <div class="statebox" id="stateBox" role="status" aria-live="polite">Showing the filings FileSure supplied for Tarangini Packaging Private Limited. Use a button above to see how the page behaves with other input.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brandline"><span class="dot" aria-hidden="true"></span>FileSure &middot; A company's story</div>
+    <p>A take-home project for the FileSure AI Builder internship. The company and every figure on this page are made up, as the supplied data file says; the form types, the reading rules and the design follow FileSure's own product.</p>
+    <p>Source data: <a href="data/filings.json">filings.json</a>, from <a href="https://careers.filesure.in/public/data/filings.json" rel="noopener">careers.filesure.in/public/data/filings.json</a>. Design tokens from FileSure's public design system.</p>
+    <p class="fine">Built by Sneha Uppula &middot; <a href="https://sneha.flowsiteai.in/">sneha.flowsiteai.in</a></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- The data FileSure supplied, embedded so the page works from a file or any host ---------- */
+const SUPPLIED = {
+  "note": "This company and every figure are made up.",
+  "company": "Tarangini Packaging Private Limited",
+  "filings": [
+    {"id":"S1001","form":"Incorporation","filed":"2016-07-11","financial_year":null,"directors":["Meera Joshi","Arvind Rao"],"capital_inr":100000},
+    {"id":"S1014","form":"Accounts","filed":"2017-10-28","financial_year":"2016-17","unit":"rupees","revenue":1840000,"profit":-310000},
+    {"id":"S1015","form":"Annual return","filed":"2017-11-26","financial_year":"2016-17","shareholders":2},
+    {"id":"S1042","form":"Accounts","filed":"2018-10-30","financial_year":"2017-18","unit":"lakhs","revenue":96.4,"profit":4.1},
+    {"id":"S1043","form":"Annual return","filed":"2018-11-29","financial_year":"2017-18","shareholders":2},
+    {"id":"S1077","form":"Share allotment","filed":"2019-02-15","financial_year":null,"shares":15000,"raised_inr":4500000},
+    {"id":"S1081","form":"Accounts","filed":"29/10/2019","financial_year":"2018-19","unit":"lakhs","revenue":214.7,"profit":18.2},
+    {"id":"S1081","form":"Accounts","filed":"2019-10-29","financial_year":"2018-19","unit":"lakhs","revenue":214.7,"profit":18.2},
+    {"id":"S1102","form":"Loan registered","filed":"2020-01-20","financial_year":null,"lender":"Sample Bank","amount_inr":12000000},
+    {"id":"S1129","form":"Accounts","filed":"2021-01-12","financial_year":"2019-20","unit":"lakhs","revenue":198.3,"profit":-22.6},
+    {"id":"S1130","form":"Director left","filed":"2020-12-02","financial_year":null,"name":"Arvind Rao"},
+    {"id":"S1131","form":"Director joined","filed":"2020-12-02","financial_year":null,"name":"Farah Khan"},
+    {"id":"S1166","form":"Accounts","filed":"2022-10-27","financial_year":"2021-22","unit":"lakhs","revenue":402.9,"profit":31.5},
+    {"id":"S1171","form":"Accounts","filed":"2022-12-15","financial_year":"2021-22","unit":"lakhs","revenue":412.9,"profit":29.8,"note":"Revised"},
+    {"id":"S1190","form":"Loan repaid","filed":"2019-06-30","financial_year":null,"lender":"Sample Bank","amount_inr":12000000},
+    {"id":"S1204","form":"Accounts","filed":"2023-10-29","financial_year":"2022-23","unit":"crores","revenue":6.38,"profit":0.54},
+    {"id":"S1205","form":"Annual return","filed":"2023-11-28","financial_year":"2022-23","shareholders":5},
+    {"id":"S1239","form":"Accounts","filed":"2024-10-30","financial_year":"2023-24","unit":"lakhs","revenue":8.91,"profit":0.77},
+    {"id":"S1266","form":"Accounts","filed":"2025-10-30","financial_year":"2024-25","unit":"lakhs","revenue":1124.6,"profit":102.3}
+  ]
+};
+
+/* ---------- Small helpers ---------- */
+const CR = 1e7;
+const UNIT_TO_CR = { rupees: 1 / CR, lakhs: 1 / 100, crores: 1 };
+const money = (cr, d = 2) => (cr < 0 ? "\u2212\u20b9" : "\u20b9") + Math.abs(cr).toFixed(d) + " cr";
+const moneyShort = (cr) => {
+  const a = Math.abs(cr);
+  if (a >= 1) return (cr < 0 ? "\u2212\u20b9" : "\u20b9") + a.toFixed(a >= 10 ? 1 : 2) + " cr";
+  return (cr < 0 ? "\u2212\u20b9" : "\u20b9") + (a * 100).toFixed(1) + " L";
+};
+const pct = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "\u2212" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const pctSigned = (x, d = 1) => (x < 0 ? "\u2212" : "") + Math.abs(x * 100).toFixed(d) + "%";
+function parseFiled(s) {
+  if (typeof s !== "string") return null;
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1]));
+  return null;
+}
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = (d) => d ? d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() : "\u2014";
+const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+function fyOf(d) {
+  if (!d) return null;
+  const y = d.getUTCFullYear(), m = d.getUTCMonth();
+  const start = m >= 3 ? y : y - 1;
+  return start + "-" + String((start + 1) % 100).padStart(2, "0");
+}
+const fyStartYear = (fy) => +String(fy).slice(0, 4);
+const fyEnd = (fy) => new Date(Date.UTC(fyStartYear(fy) + 1, 2, 31));
+const fyLabel = (fy) => "FY" + fy;
+const dueDate = (fy) => new Date(Date.UTC(fyStartYear(fy) + 1, 9, 30));
+
+/* ---------- Reading the filings ---------- */
+function analyze(data) {
+  const res = { ok: false, error: null, company: "", note: "", filings: [], years: [], accounts: [],
+                problems: [], stats: {}, missingReturns: [], missingAccounts: [], eventsByFy: {} };
+  if (data && typeof data === "object" && !Array.isArray(data)) {
+    res.company = typeof data.company === "string" && data.company.trim() ? data.company.trim() : "Unnamed company";
+    res.note = typeof data.note === "string" ? data.note : "";
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) { res.error = "The file is not a JSON object."; return res; }
+  if (!Array.isArray(data.filings)) { res.error = "The file has no \"filings\" array, so there is nothing to read."; return res; }
+
+  /* 1. Keep only usable rows, and drop exact repeats of the same filing (same id, form, date and figures). */
+  const seen = new Map(), rows = [];
+  for (const f of data.filings) {
+    if (!f || typeof f !== "object" || typeof f.form !== "string") continue;
+    const d = parseFiled(f.filed);
+    const key = [f.id, f.form, d ? d.toISOString().slice(0, 10) : f.filed, f.financial_year, f.unit, f.revenue, f.profit].join("|");
+    if (seen.has(key)) { seen.get(key).repeat = (seen.get(key).repeat || 1) + 1; continue; }
+    const row = Object.assign({}, f, { date: d, fy: f.financial_year || fyOf(d) });
+    seen.set(key, row); rows.push(row);
+  }
+  res.filings = rows;
+
+  /* 2. Accounts: one row per financial year. Where a year was filed twice, the later filing wins. */
+  const byFy = new Map();
+  for (const r of rows) {
+    if (r.form !== "Accounts" || typeof r.revenue !== "number") continue;
+    const cur = byFy.get(r.fy);
+    if (!cur || (r.date && cur.date && r.date > cur.date)) {
+      if (cur) {
+        const f0 = UNIT_TO_CR[cur.unit];
+        r.replaces = Object.assign({}, cur, {
+          revFiled: typeof f0 === "number" ? cur.revenue * f0 : null,
+          profFiled: typeof f0 === "number" && typeof cur.profit === "number" ? cur.profit * f0 : null
+        });
+      }
+      byFy.set(r.fy, r);
+    }
+  }
+  const accounts = [...byFy.values()].sort((a, b) => fyStartYear(a.fy) - fyStartYear(b.fy));
+  for (const a of accounts) {
+    const factor = UNIT_TO_CR[a.unit];
+    a.revFiled = typeof factor === "number" ? a.revenue * factor : null;
+    a.profFiled = typeof factor === "number" && typeof a.profit === "number" ? a.profit * factor : null;
+    a.rev = a.revFiled; a.prof = a.profFiled; a.unitFlag = false;
+  }
+  /* 3. A unit that cannot be right: revenue less than a quarter of both neighbouring years while profit stays positive.
+        Re-read it in the unit that fits the trend, and say so. */
+  for (let i = 1; i < accounts.length - 1; i++) {
+    const a = accounts[i], p = accounts[i - 1].rev, n = accounts[i + 1].rev;
+    if (a.rev == null || p == null || n == null) continue;
+    if (a.rev < Math.min(p, n) / 4 && (a.profFiled || 0) > 0) {
+      const target = Math.sqrt(p * n);
+      let best = null;
+      for (const u of ["rupees", "lakhs", "crores"]) {
+        const v = a.revenue * UNIT_TO_CR[u];
+        const dist = Math.abs(Math.log(v / target));
+        if (!best || dist < best.dist) best = { u, v, dist };
+      }
+      a.unitFlag = true; a.unitAsFiled = a.unit; a.unitUsed = best.u;
+      a.rev = best.v;
+      if (typeof a.profit === "number") a.prof = a.profit * UNIT_TO_CR[best.u];
+    }
+  }
+  /* 4. Filing timeliness: AOC-4 is due by 30 October after the year ends. */
+  for (const a of accounts) {
+    a.due = dueDate(a.fy);
+    a.daysLate = a.date ? daysBetween(a.due, a.date) : null;
+    a.late = a.daysLate != null && a.daysLate > 0;
+  }
+  res.accounts = accounts;
+
+  /* 5. Annual returns, and the years with no accounts at all. */
+  const returns = new Set(rows.filter(r => r.form === "Annual return" && r.fy).map(r => r.fy));
+  res.missingReturns = accounts.filter(a => !returns.has(a.fy)).map(a => a.fy);
+  if (accounts.length > 1) {
+    const first = fyStartYear(accounts[0].fy), last = fyStartYear(accounts[accounts.length - 1].fy);
+    const have = new Set(accounts.map(a => fyStartYear(a.fy)));
+    for (let y = first; y < last; y++) if (!have.has(y)) res.missingAccounts.push(y + "-" + String((y + 1) % 100).padStart(2, "0"));
+  }
+
+  /* 6. Events that are not accounts, bucketed into the year they were filed in. */
+  for (const r of rows) {
+    if (r.form === "Accounts") continue;
+    const fy = r.fy || fyOf(r.date);
+    if (!fy) continue;
+    (res.eventsByFy[fy] = res.eventsByFy[fy] || []).push(r);
+  }
+
+  /* 7. A loan repaid before it was registered, and directors swapped on a single day. */
+  const loans = rows.filter(r => /^Loan /.test(r.form) && r.lender);
+  for (const reg of loans.filter(l => l.form === "Loan registered")) {
+    const rep = loans.find(l => l.form === "Loan repaid" && l.lender === reg.lender);
+    if (rep && reg.date && rep.date && rep.date < reg.date) {
+      res.loanConflict = { reg, rep, gapDays: daysBetween(rep.date, reg.date) };
+    }
+  }
+  const byDate = new Map();
+  for (const r of rows.filter(r => r.form === "Director left" || r.form === "Director joined")) {
+    const k = r.date ? r.date.toISOString().slice(0, 10) : r.filed;
+    (byDate.get(k) || byDate.set(k, []).get(k)).push(r);
+  }
+  for (const [k, list] of byDate) {
+    if (list.some(r => r.form === "Director left") && list.some(r => r.form === "Director joined")) res.directorSwap = { date: list[0].date, list };
+  }
+
+  /* 8. The year-by-year rows. */
+  const years = accounts.map((a, i) => {
+    const prev = i > 0 ? accounts[i - 1] : null;
+    return {
+      fy: a.fy, acc: a, rev: a.rev, prof: a.prof,
+      growth: prev && prev.rev ? (a.rev - prev.rev) / prev.rev : null,
+      margin: a.rev ? a.prof / a.rev : null,
+      events: (res.eventsByFy[a.fy] || []).concat(returns.has(a.fy) ? [] : []).sort((x, y) => (x.date || 0) - (y.date || 0))
+    };
+  });
+  res.years = years;
+  const first = years[0], last = years[years.length - 1];
+  res.stats = {
+    filings: rows.length, raw: data.filings.length,
+    firstFy: first ? first.fy : null, lastFy: last ? last.fy : null,
+    revenue: last ? last.rev : null, profit: last ? last.prof : null,
+    margin: last ? last.margin : null,
+    growth: first && last && first.rev ? last.rev / first.rev : null,
+    years: years.length
+  };
+  res.ok = rows.length > 0;
+  return res;
+}
+
+/* ---------- The problems, written from what the analysis found ---------- */
+function buildProblems(r) {
+  const P = [];
+  const a = r.accounts;
+  const unitSeq = [...new Set(a.map(x => x.unitAsFiled || x.unit))];
+  if (unitSeq.length > 1) {
+    P.push({
+      title: "The unit changes four times",
+      what: "Accounts for the same company are filed in rupees, then lakhs, then crores, then lakhs again. Read straight down the list, revenue appears to fall from 1,840,000 to 96.4 and then to 6.38, which is nonsense.",
+      how: "Every figure is converted to \u20b9 crore before it is compared or drawn, using the unit each filing declares. The table under the chart still shows the number exactly as filed, so you can check the conversion yourself.",
+      src: a.map(x => x.id + " (" + x.unit + ")").join(", ")
+    });
+  }
+  const flagged = a.find(x => x.unitFlag);
+  if (flagged) {
+    P.push({
+      title: "One year's revenue is in the wrong unit",
+      what: "FY" + flagged.fy.replace("-", "\u2013") + " is filed in " + flagged.unitAsFiled + ": " + flagged.revenue + ", which converts to " + money(flagged.revFiled) + ". That would be a " + Math.round((1 - flagged.revFiled / a[a.indexOf(flagged) - 1].rev) * 100) + "% fall from the year before and a " + Math.round(a[a.indexOf(flagged) + 1].rev / flagged.revFiled) + "-fold jump the year after, with profit still positive. A business does not do that.",
+      how: "Re-read in the unit that fits its neighbours (" + flagged.unitUsed + "), it is " + money(flagged.rev) + ", which sits on the line between FY" + a[a.indexOf(flagged) - 1].fy + " and FY" + a[a.indexOf(flagged) + 1].fy + ". The page plots the re-read figure, marks the year in amber, and prints both numbers in the table. This is a judgement, so it is shown, not hidden.",
+      src: flagged.id
+    });
+  }
+  const dup = r.filings.find(f => f.repeat);
+  if (dup) {
+    P.push({
+      title: "The same filing appears twice, in two date formats",
+      what: "Filing " + dup.id + " arrives twice with identical figures, once dated 29/10/2019 and once 2019-10-29. Counted twice, the year looks like it has two accounts filings; sorted as text, the two dates land in different places.",
+      how: "Both date formats are parsed to the same day, and rows with the same id, form, date and figures are treated as one filing. The count of filings on this page is after that de-duplication.",
+      src: dup.id
+    });
+  }
+  const revised = a.find(x => x.replaces);
+  if (revised) {
+    P.push({
+      title: "A year was filed twice, the second time revised",
+      what: "FY" + revised.fy + " has two accounts filings. The original says revenue " + money(revised.replaces.revFiled) + " and profit " + money(revised.replaces.profFiled) + "; the revised one says " + money(revised.revFiled) + " and " + money(revised.profFiled) + ". Using both would double the year; using the first would use numbers the company itself replaced.",
+      how: "The later filing wins everywhere on the page, and the earlier figures stay visible in the table so the change is not lost.",
+      src: revised.replaces.id + " \u2192 " + revised.id
+    });
+  }
+  if (r.loanConflict) {
+    const c = r.loanConflict;
+    P.push({
+      title: "The loan was repaid before it was registered",
+      what: "A " + money(c.reg.amount_inr / CR) + " loan from " + c.reg.lender + " is registered on " + fmtDate(c.reg.date) + " but shown repaid on " + fmtDate(c.rep.date) + ", " + Math.abs(c.gapDays) + " days earlier.",
+      how: "Both dates are shown exactly as filed. The page does not net the loan to zero, because one of the two dates must be wrong and nothing in the data says which. It is labelled a chronology conflict, not a repayment.",
+      src: c.reg.id + ", " + c.rep.id
+    });
+  }
+  if (r.directorSwap) {
+    const d = r.directorSwap;
+    const left = d.list.filter(x => x.form === "Director left").map(x => x.name).join(", ");
+    const joined = d.list.filter(x => x.form === "Director joined").map(x => x.name).join(", ");
+    P.push({
+      title: "Two directors changed on the same day",
+      what: left + " leaves and " + joined + " joins on " + fmtDate(d.date) + ", the same date on both filings.",
+      how: "Shown as one swap, in date order, with both names. Read as a list of separate events it looks like the board halved and then doubled on one afternoon.",
+      src: d.list.map(x => x.id).join(", ")
+    });
+  }
+  if (r.missingReturns.length || r.missingAccounts.length) {
+    const bits = [];
+    if (r.missingReturns.length) bits.push("no annual return for " + r.missingReturns.length + " of the " + r.accounts.length + " years with accounts (" + r.missingReturns.map(f => "FY" + f).join(", ") + ")");
+    if (r.missingAccounts.length) bits.push("no accounts filing at all for " + r.missingAccounts.map(f => "FY" + f).join(", "));
+    P.push({
+      title: "Years with nothing in them",
+      what: "There is " + bits.join(", and ") + ". A missing filing is not the same as a year with no business.",
+      how: "Gaps are drawn as gaps: the chart has no bar for a missing year and the year list says so, rather than carrying the previous figure forward or showing a zero.",
+      src: r.missingAccounts.length ? "no filing id exists for FY" + r.missingAccounts.join(", FY") : "annual return forms absent"
+    });
+  }
+  const late = a.filter(x => x.late);
+  if (late.length) {
+    const worst = late.slice().sort((x, y) => y.daysLate - x.daysLate)[0];
+    P.push({
+      title: late.length === 1 ? "One year's accounts were filed late" : late.length + " years' accounts were filed late",
+      what: late.slice().sort((x, y) => x.date - y.date).map(x => "FY" + x.fy + " was filed on " + fmtDate(x.date) + ", " + x.daysLate + " days after its 30 October due date").join("; ") + ". The filings are there, so a reader skimming a list of forms would not notice.",
+      how: "Each year is checked against its own due date and the delay is printed on the row. Late but filed is a different fact from not filed, and the page keeps them apart.",
+      src: late.map(x => x.id).join(", ")
+    });
+  }
+  return P;
+}
+
+/* ---------- Rendering ---------- */
+const $ = (id) => document.getElementById(id);
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function renderEmpty(container, title, body) {
+  container.innerHTML = '<div style="border:1px dashed var(--border-input);border-radius:var(--radius-card);padding:28px 20px;background:var(--surface-2);text-align:center">' +
+    '<p style="font-weight:600;font-size:15px;color:var(--text-primary)">' + esc(title) + '</p>' +
+    '<p style="margin-top:6px;font-size:13px;line-height:20px;color:var(--text-secondary);max-width:52ch;margin-left:auto;margin-right:auto">' + esc(body) + '</p></div>';
+}
+
+function renderHero(r) {
+  $("companyName").textContent = r.company;
+  const s = r.stats;
+  if (!r.ok) {
+    $("heroDek").textContent = r.error
+      ? "This file is not in the shape the page expects, so there is no company to read out of it. It says what is wrong instead of inventing a story."
+      : "The file names a company and carries no filings at all. There is nothing to add up, so the page shows the name and says the rest is empty.";
+    $("heroMeta").innerHTML = r.error ? '<span class="pill pill--warn">file not readable</span>' : '<span class="pill pill--quiet">empty filings array</span>';
+    $("stats").innerHTML = "";
+    return;
+  }
+  const first = r.accounts[0], last = r.accounts[r.accounts.length - 1];
+  const loss = r.accounts.filter(x => (x.prof || 0) < 0).length;
+  const growthTxt = s.growth && s.growth > 1.5 ? Math.round(s.growth) + " times" : null;
+  $("heroDek").innerHTML = "A packaging company incorporated in " + (first ? fyStartYear(first.fy) : "") +
+    " with " + moneyShort(first ? ((r.filings.find(f => f.form === "Incorporation") || {}).capital_inr || 0) / CR : 0) +
+    " of capital. It lost money in " + (loss === 1 ? "one year" : loss + " years") + ", and by " + fyLabel(last.fy) +
+    " it earned <strong>" + money(last.rev) + "</strong> of revenue and <strong>" + money(last.prof) + "</strong> of profit" +
+    (growthTxt ? ", " + growthTxt + " the revenue it started with" : "") + ". " + (r.missingReturns.length ? r.missingReturns.length + " of the " + r.accounts.length + " years are missing an annual return, and" : "And") + " the data has " + r.problems.length + " places where reading it straight would mislead you.";
+  $("heroMeta").innerHTML =
+    '<span class="pill">' + r.years.length + " financial years</span>" +
+    '<span class="pill pill--quiet">' + r.filings.length + " filings read</span>" +
+    '<span class="pill pill--quiet">Latest filing ' + fmtDate(last.date) + "</span>" +
+    (r.note ? '<span class="pill pill--warn">' + esc(r.note.replace(/\.$/, "")) + "</span>" : "");
+
+  const stat = (k, v, s2, cls) => '<div class="stat"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="s">' + s2 + "</div></div>";
+  $("stats").innerHTML =
+    stat("Revenue, FY" + last.fy.replace("-", "\u2013"), money(last.rev, 2), "accounts filed " + fmtDate(last.date)) +
+    stat("Profit, FY" + last.fy.replace("-", "\u2013"), money(last.prof, 2), (last.prof >= 0 ? "margin " + ((last.prof / last.rev) * 100).toFixed(1) + "%" : "a loss"), last.prof >= 0 ? "up" : "down") +
+    stat("Since FY" + first.fy.replace("-", "\u2013"), growthTxt || "flat", "revenue " + moneyShort(first.rev) + " \u2192 " + moneyShort(last.rev)) +
+    stat("Problems found", String(r.problems.length), "in " + r.filings.length + " filings");
+}
+
+function renderStory(r) {
+  const box = $("storyProse");
+  if (!r.ok) { renderEmpty(box, "No story to tell yet", "The file did not contain any filings the page could read."); return; }
+  const a = r.accounts, first = a[0], last = a[a.length - 1];
+  const worst = a.slice().sort((x, y) => x.prof - y.prof)[0];
+  const best = a.slice().sort((x, y) => y.prof - x.prof)[0];
+  const inc = r.filings.find(f => f.form === "Incorporation");
+  const allot = r.filings.find(f => f.form === "Share allotment");
+  const loan = r.filings.find(f => f.form === "Loan registered");
+  const p1 = "Tarangini Packaging started in " + (inc ? fmtDate(inc.date) : "record") + " with " + (inc ? "two directors, " + inc.directors.join(" and ") + ", and " + moneyShort(inc.capital_inr / CR) + " of capital" : "no incorporation filing") + ". " +
+    "Its first year of accounts, FY" + first.fy + ", shows " + money(first.rev) + " of revenue and a loss of " + money(Math.abs(first.prof)) + ". " +
+    (allot ? "In " + MONTHS[allot.date.getUTCMonth()] + " " + allot.date.getUTCFullYear() + " it issued " + allot.shares.toLocaleString("en-IN") + " shares for " + moneyShort(allot.raised_inr / CR) + ", which is the first sign of anyone outside the founding pair putting money in." : "");
+  const p2 = "The next four years are small and uneven: profit of " + money(a[1].prof) + " in FY" + a[1].fy + ", then " + money(a[2].prof) + ", then a loss of " + money(Math.abs(a[3].prof)) + " in FY" + a[3].fy +
+    (r.missingAccounts.length ? ", a year (" + r.missingAccounts.map(f => "FY" + f).join(", ") + ") with no accounts filed at all" : "") +
+    ". " + (loan ? "A " + moneyShort(loan.amount_inr / CR) + " loan from " + loan.lender + " is on the record, with dates that cannot both be true." : "");
+  const lastY = r.years[r.years.length - 1];
+  const p3 = "From FY" + a[4].fy + " the company turns: revenue roughly doubles, then doubles again, and by FY" + last.fy + " it is " + money(last.rev) + " with " + money(last.prof) + " of profit, a " + (lastY.margin * 100).toFixed(1) + "% margin. " +
+    "The best year is FY" + best.fy + " at " + money(best.prof) + "; the worst is still FY" + worst.fy + " at " + money(worst.prof) + ". " +
+    "What a lender would want next is not on the page, because it is not in the data: no balance sheet, no borrowings after the one loan, no cash flow. That absence is itself the finding.";
+  box.innerHTML = '<p class="lede">' + p1 + '</p><p class="lede">' + p2 + '</p><p class="lede">' + p3 + "</p>";
+  $("storyPill").textContent = r.years.length + " years, " + r.problems.length + " data problems";
+
+  const inc2 = inc || {};
+  const joined = r.filings.filter(f => f.form === "Director joined").map(f => f.name);
+  const left = r.filings.filter(f => f.form === "Director left").map(f => f.name);
+  const current = [...new Set((inc2.directors || []).filter(n => !left.includes(n)).concat(joined))];
+  const returns = r.filings.filter(f => f.form === "Annual return");
+  const lastReturn = returns.sort((x, y) => (y.date || 0) - (x.date || 0))[0];
+  const rows = [
+    ["Incorporated", inc ? fmtDate(inc.date) : "\u2014"],
+    ["Directors now", current.length ? current.join(", ") : "\u2014"],
+    ["Shareholders", lastReturn ? String(lastReturn.shareholders) + " (FY" + lastReturn.fy + ")" : "\u2014"],
+    ["Capital at start", inc ? moneyShort(inc.capital_inr / CR) : "\u2014"],
+    ["Accounts filed", r.accounts.length + " of " + (r.accounts.length + r.missingAccounts.length) + " years"],
+    ["Annual returns", new Set(returns.map(f => f.fy)).size + " of " + r.accounts.length + " years"],
+    ["Bank loan", loan ? moneyShort(loan.amount_inr / CR) + " \u00b7 " + loan.lender : "none on record"],
+    ["Latest filing", fmtDate(r.accounts[r.accounts.length - 1].date)]
+  ];
+  $("factsList").innerHTML = rows.map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + esc(v) + "</dd></div>").join("");
+}
+
+function renderChart(r) {
+  const wrap = $("chartWrap");
+  wrap.querySelectorAll("svg").forEach(n => n.remove());
+  if (!r.ok) { renderEmpty(wrap, "Nothing to chart", "Without accounts filings there is no revenue or profit to draw."); $("chartNote").textContent = ""; $("chartTable").innerHTML = ""; return; }
+  const a = r.accounts, n = a.length;
+  const cw = Math.max(280, wrap.clientWidth || 900);
+  const narrow = cw < 560;
+  const W = cw, H = narrow ? 350 : 370, PL = narrow ? 38 : 56, PR = narrow ? 8 : 20, PT = narrow ? 22 : 26, PB = narrow ? 40 : 44;
+  const iw = W - PL - PR, ih = H - PT - PB;
+  const maxRev = Math.max(...a.map(x => Math.max(x.rev || 0, 0))) * 1.16;
+  const maxProf = Math.max(...a.map(x => Math.max(x.prof || 0, 0)));
+  const minProf = Math.min(...a.map(x => Math.min(x.prof || 0, 0)));
+  const yMax = Math.max(maxRev, maxProf), yMin = Math.min(0, minProf * 1.6);
+  const y = v => PT + ih - ((v - yMin) / (yMax - yMin)) * ih;
+  const band = iw / n, bw = Math.min(46, band * 0.46);
+  const x = i => PL + band * i + band / 2;
+  const ticks = 4, out = [];
+  const money0 = v => { const sign = v < 0 ? "\u2212" : ""; const a = Math.abs(v); if (a < 1e-9) return "\u20b90"; return a >= 1 ? sign + "\u20b9" + a.toFixed(a >= 10 ? 0 : 1) + " cr" : sign + "\u20b9" + (a * 100).toFixed(0) + " L"; };
+  for (let t = 0; t <= ticks; t++) {
+    const v = yMin + ((yMax - yMin) / ticks) * t;
+    out.push('<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + (Math.abs(v) < 1e-9 ? "#d1d5db" : "#eef0f3") + '" stroke-width="1"/>');
+    const tick = Math.abs(v) < 1e-9 ? "\u20b90" : (v < 0 ? "\u2212\u20b9" : "\u20b9") + Math.abs(v).toFixed(1) + " cr";
+    out.push('<text x="' + (PL - (narrow ? 6 : 10)) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="' + (narrow ? 9.5 : 11) + '" fill="#8a8d96">' + tick + "</text>");
+  }
+  a.forEach((d, i) => {
+    const cx = x(i), h = Math.max(1, y(0) - y(d.rev));
+    const fill = d.unitFlag ? "#b26b00" : "url(#barGrad)";
+    out.push('<g class="bar" tabindex="0" role="button" data-i="' + i + '" aria-label="' + esc("FY" + d.fy + ": revenue " + money(d.rev) + ", profit " + money(d.prof)) + '">' +
+      '<rect x="' + (cx - band / 2) + '" y="' + PT + '" width="' + band + '" height="' + ih + '" fill="transparent"/>' +
+      '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y(d.rev).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + fill + '"/>' +
+      (d.unitFlag ? '<circle cx="' + cx.toFixed(1) + '" cy="' + (y(d.rev) - 10).toFixed(1) + '" r="3.5" fill="#b26b00"/>' : "") +
+      "</g>");
+    out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - PB + (narrow ? 17 : 20)) + '" text-anchor="middle" font-size="' + (narrow ? 9.5 : 11) + '" fill="#6b6e78">FY' + d.fy.slice(2) + "</text>");
+  });
+  const pts = a.map((d, i) => [x(i), y(d.prof)]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  out.push('<path d="' + line + '" fill="none" stroke="#1f8a5b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+  pts.forEach((p, i) => out.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#fff" stroke="#1f8a5b" stroke-width="2.5"/>'));
+  const svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Revenue and profit by financial year, in crore rupees. Revenue rises from ' + moneyShort(a[0].rev) + " in FY" + a[0].fy + " to " + moneyShort(a[n - 1].rev) + " in FY" + a[n - 1].fy + ', with one loss-making year and one flagged unit error.">' +
+    '<defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79bd4"/><stop offset="1" stop-color="#e4cee9"/></linearGradient></defs>' + out.join("") + "</svg>";
+  wrap.insertAdjacentHTML("afterbegin", svg);
+
+  const tip = $("tip");
+  const show = (i, ev) => {
+    const d = a[i], rect = wrap.getBoundingClientRect();
+    tip.innerHTML = "<b>FY" + d.fy + "</b>" +
+      '<div class="r"><i>Revenue</i><span>' + money(d.rev) + "</span></div>" +
+      '<div class="r"><i>Profit</i><span>' + money(d.prof) + "</span></div>" +
+      (d.margin != null ? '<div class="r"><i>Margin</i><span>' + (d.margin * 100).toFixed(1) + "%</span></div>" : "") +
+      (d.unitFlag ? '<div class="r" style="color:#b26b00"><i>Unit</i><span>as filed ' + d.revenue + " " + d.unitAsFiled + "</span></div>" : "");
+    const target = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
+    const px = target ? target.left + target.width / 2 - rect.left : 0;
+    const py = target ? target.top - rect.top : 0;
+    tip.style.left = Math.max(80, Math.min(rect.width - 80, px)) + "px";
+    tip.style.top = Math.max(60, py - 8) + "px";
+    tip.classList.add("on");
+  };
+  wrap.querySelectorAll("g.bar").forEach(g => {
+    const i = +g.dataset.i;
+    g.addEventListener("mouseenter", e => show(i, e));
+    g.addEventListener("focus", e => show(i, e));
+    g.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    g.addEventListener("blur", () => tip.classList.remove("on"));
+  });
+  $("chartPill").textContent = "in \u20b9 crore";
+  const flagged = a.find(x => x.unitFlag);
+  $("chartNote").innerHTML = "Bars are revenue, the line is profit, both in \u20b9 crore." +
+    (flagged ? " FY" + flagged.fy + " is marked in amber because its filing says " + flagged.unitAsFiled + "; the bar uses the unit that fits the years either side (" + flagged.unitUsed + "). Both numbers are in the table below." : "") +
+    (r.missingAccounts.length ? " No bar is drawn for " + r.missingAccounts.map(f => "FY" + f).join(", ") + ", because no accounts were filed." : "");
+
+  const head = "<tr><th>Year</th><th class=\"n\">Unit as filed</th><th class=\"n\">Revenue as filed</th><th class=\"n\">Revenue \u20b9 cr</th><th class=\"n\">Profit as filed</th><th class=\"n\">Profit \u20b9 cr</th><th>Filed</th></tr>";
+  const body = a.map(d => "<tr><td>FY" + d.fy + (d.unitFlag ? ' <span class="flag">unit</span>' : "") + "</td><td class=\"n\">" + d.unit + "</td><td class=\"n\">" + Number(d.revenue).toLocaleString("en-IN") + "</td><td class=\"n\">" + (d.rev == null ? "\u2014" : d.rev.toFixed(2)) + "</td><td class=\"n\">" + (typeof d.profit === "number" ? Number(d.profit).toLocaleString("en-IN") : "\u2014") + "</td><td class=\"n\">" + (d.prof == null ? "\u2014" : d.prof.toFixed(2)) + "</td><td>" + fmtDate(d.date) + (d.late ? ' <span class="flag">late</span>' : "") + (d.replaces ? ' <span class="flag">revised</span>' : "") + "</td></tr>").join("");
+  clearTimeout(window.__chartTimer);
+  window.__chartTimer = setTimeout(() => { if (window.__r && window.__r.ok) renderChart(window.__r); }, 180);
+  $("chartTable").innerHTML = "<table><caption>Exactly as filed, next to the converted figure used on this page.</caption><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+}
+
+function eventText(e) {
+  const d = fmtDate(e.date);
+  switch (e.form) {
+    case "Incorporation": return "Incorporated " + d + " \u00b7 " + (e.directors || []).join(" and ") + " \u00b7 capital " + moneyShort(e.capital_inr / CR);
+    case "Annual return": return "Annual return filed " + d + " \u00b7 " + e.shareholders + " shareholders";
+    case "Share allotment": return Number(e.shares).toLocaleString("en-IN") + " shares allotted for " + moneyShort(e.raised_inr / CR) + " (" + d + ")";
+    case "Loan registered": return "Loan registered: " + moneyShort(e.amount_inr / CR) + " from " + e.lender + " (" + d + ")";
+    case "Loan repaid": return "Loan shown repaid (" + d + ")";
+    case "Director left": return e.name + " left the board (" + d + ")";
+    case "Director joined": return e.name + " joined the board (" + d + ")";
+    default: return e.form + " filed " + d;
+  }
+}
+
+function renderYears(r) {
+  const box = $("yearsList");
+  if (!r.ok) { renderEmpty(box, "No years to show", "There are no accounts filings to build a year from."); $("yearsPill").textContent = ""; return; }
+  const all = r.years;
+  const LIMIT = 12;
+  const draw = (limit) => {
+    const head = '<div class="yhead" aria-hidden="true"><span>Year</span><span>Revenue</span><span>Profit</span><span>Margin</span><span>What happened</span></div>';
+    box.innerHTML = head + all.slice(0, limit).map(y => {
+      const a = y.acc;
+      const evs = y.events.map(e => eventText(e) + (r.loanConflict && e.id === r.loanConflict.rep.id ? " \u2014 " + Math.abs(r.loanConflict.gapDays) + " days before it was registered" : ""));
+      if (a.late) evs.push("Accounts filed " + a.daysLate + " days after the 30 October due date");
+      if (a.replaces) evs.push("Replaces an earlier filing with revenue " + money(a.replaces.revFiled) + " and profit " + money(a.replaces.profFiled));
+      if (a.unitFlag) evs.push("Revenue re-read from " + a.unitAsFiled + " to " + a.unitUsed + " to fit the years either side");
+      if (r.missingReturns.includes(y.fy)) evs.push("No annual return for this year");
+      return '<div class="yrow">' +
+        '<div class="yr">FY' + y.fy + "<small>" + (y.growth == null ? "first year on record" : pct(y.growth) + " revenue") + "</small></div>" +
+        '<div class="ycell" data-k="Revenue"><b>' + money(y.rev) + "</b>" + (a.unitFlag ? ' <span class="flag">unit</span>' : "") + "</div>" +
+        '<div class="ycell" data-k="Profit"><b style="color:' + (y.prof < 0 ? "var(--chart-red)" : "var(--text-primary)") + '">' + money(y.prof) + "</b></div>" +
+        '<div class="ycell" data-k="Margin">' + (y.margin == null ? "\u2014" : pctSigned(y.margin)) + "</div>" +
+        '<div class="what"><ul>' + (evs.length ? evs.map(t => "<li>" + esc(t) + "</li>").join("") : "<li>Only the accounts filing for this year; nothing else on record.</li>") + "</ul></div>" +
+        "</div>";
+    }).join("") + (all.length > limit ? '<div class="more"><button class="btn" type="button" id="showAll">Show all ' + all.length + " years</button></div>" : "");
+    const btn = document.getElementById("showAll");
+    if (btn) btn.addEventListener("click", () => draw(all.length));
+  };
+  draw(LIMIT);
+  $("yearsPill").textContent = all.length + " years" + (r.missingAccounts.length ? " \u00b7 " + r.missingAccounts.length + " missing" : "");
+}
+
+function renderProblems(r) {
+  const box = $("probs");
+  if (!r.problems.length) { renderEmpty(box, "Nothing suspicious found", "Every filing in this file agrees with its neighbours."); $("probPill").textContent = "0 found"; return; }
+  box.innerHTML = r.problems.map((p, i) =>
+    '<article class="prob"><h3><span class="num">' + (i + 1) + "</span>" + esc(p.title) + "</h3>" +
+    '<div class="kv"><div><b>What the raw data says</b>' + esc(p.what) + "</div>" +
+    '<div><b>How this page handles it</b>' + esc(p.how) + "</div></div>" +
+    '<p class="srcline">Filings: <code>' + esc(p.src) + "</code></p></article>").join("");
+  $("probPill").textContent = r.problems.length + " found";
+}
+
+const RULES = [
+  ["One unit, everywhere", "Every money figure is converted to \u20b9 crore using the unit its own filing declares, before anything is compared or drawn. The as-filed number stays visible in the table."],
+  ["One row per year", "Filings are de-duplicated on id, form, date and figures, and where a year was filed twice the later filing wins. Nothing is counted twice."],
+  ["Missing is not zero", "A year with no accounts filing is drawn as a gap, not as a zero and not as last year's figure. Late but filed is kept apart from not filed."],
+  ["Judgements are visible", "Where the data cannot be read straight, the page re-reads it, marks the spot in amber and says why. It never silently corrects a figure."]
+];
+function renderRules() {
+  $("rulesList").innerHTML = RULES.map(([h, p]) => '<div class="rule"><h3>' + h + "</h3><p>" + p + "</p></div>").join("");
+}
+
+/* ---------- Putting it together ---------- */
+function render(data, message) {
+  const r = analyze(data);
+  r.empty = !r.error && r.filings.length === 0;
+  r.problems = buildProblems(r);
+  renderHero(r);
+  if (r.error || r.empty) {
+    const title = r.error ? "This file cannot be read" : "No filings in this file";
+    const body = r.error ? r.error + " A company's story needs a JSON object with a \"filings\" array; nothing was invented to fill the gap." :
+      "The file names a company and carries no filings, so there is no story, no chart and no year list. The page says so instead of drawing an empty chart that looks like a real one.";
+    renderEmpty($("storyProse"), title, body);
+    $("factsList").innerHTML = "";
+    $("factsAside").style.display = "none";
+    $("storyPill").style.display = "none";
+    renderEmpty($("chartWrap"), title, body);
+    $("chartNote").textContent = ""; $("chartTable").innerHTML = "";
+    $("chartPill").style.display = "none";
+    const legend = document.querySelector(".legend"); if (legend) legend.style.display = "none";
+    const details = document.querySelector("details.data"); if (details) details.style.display = "none";
+    renderEmpty($("yearsList"), title, body); $("yearsPill").style.display = "none";
+    renderEmpty($("probs"), title, body); $("probPill").style.display = "none";
+    document.querySelectorAll("[data-static]").forEach(n => n.style.display = "none");
+  } else {
+    ["factsAside", "storyPill", "chartPill", "yearsPill", "probPill"].forEach(id => { const n = $(id); if (n) n.style.display = ""; });
+    document.querySelectorAll("[data-static]").forEach(n => n.style.display = "");
+    const lg = document.querySelector(".legend"); if (lg) lg.style.display = "";
+    const dt = document.querySelector("details.data"); if (dt) dt.style.display = "";
+    renderStory(r);
+    renderChart(r);
+    renderYears(r);
+    renderProblems(r);
+  }
+  $("samplePill").textContent = (data && data.note) ? "Made-up company \u00b7 sample filings" : (r.error ? "File not readable" : r.empty ? "No filings in this file" : "Loaded file");
+  $("stateBox").innerHTML = message;
+  window.__r = r;
+  return r;
+}
+
+function stressData(times) {
+  const filings = [];
+  for (let k = 0; k < times; k++) {
+    for (const f of SUPPLIED.filings) filings.push(Object.assign({}, f, { id: f.id + "-" + k }));
+  }
+  return { company: SUPPLIED.company, note: SUPPLIED.note, filings };
+}
+
+function initStates() {
+  const wrap = document.querySelector(".states");
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json,.json";
+  input.id = "fileInput";
+  input.style.display = "none";
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.type = "button";
+  btn.textContent = "Load a file";
+  btn.addEventListener("click", () => input.click());
+  wrap.appendChild(btn); wrap.appendChild(input);
+
+  const DEFAULT_MSG = "Showing the filings FileSure supplied for Tarangini Packaging Private Limited. Use a button above to see how the page behaves with other input.";
+  wrap.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => {
+    const kind = b.dataset.demo;
+    if (kind === "empty") render({ company: "A company with no filings", filings: [] }, "Empty input: a company name with an empty filings array. The page shows empty states, not a blank chart that looks like real data.");
+    else if (kind === "wrong") render({ company: "A file of the wrong shape", filings: "this should be an array" }, "Wrong input: filings is a string, not an array. The page says what is wrong and stops, rather than guessing.");
+    else if (kind === "long") {
+      const d = stressData(40);
+      const r = render(d, "Very long input: the same 19 real filings repeated 40 times with different ids, " + d.filings.length + " rows in total. Nothing new is invented; the page is being asked to hold up under volume.");
+      $("stateBox").innerHTML += " Read in " + r.filings.length + " rows and grouped them into " + r.years.length + " financial years.";
+    } else render(SUPPLIED, DEFAULT_MSG);
+  }));
+  input.addEventListener("change", () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try { render(JSON.parse(reader.result), "Loaded your own file: <code>" + esc(f.name) + "</code> (" + Math.round(f.size / 1024) + " KB)."); }
+      catch (e) { render({ company: f.name, filings: null }, "That file is not valid JSON, so the page cannot read it. Nothing was invented to fill the gap."); }
+    };
+    reader.readAsText(f);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderRules();
+  render(SUPPLIED, "Showing the filings FileSure supplied for Tarangini Packaging Private Limited. Use a button above to see how the page behaves with other input.");
+  initStates();
+  const want = new URLSearchParams(location.search).get("state");
+  if (want) { const b = document.querySelector('[data-demo="' + want + '"]'); if (b) b.click(); }
+});
+</script>
+</body>
+</html>
